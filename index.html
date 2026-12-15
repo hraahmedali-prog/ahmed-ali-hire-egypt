@@ -277,6 +277,94 @@
     .hero-photo .frame img.main{height:330px}
     nav.links{margin-inline-start:0}
   }
+
+  /* ===== Mobile (phones) ===== */
+  @media (max-width:640px){
+    html,body{overflow-x:hidden}
+    body{font-size:16px; line-height:1.75}
+    .wrap{padding:0 16px}
+
+    /* Compact header: brand + theme on one row, nav as a tidy 4×2 grid */
+    header.top{position:sticky}
+    .nav{gap:8px 10px; padding:10px 0 12px; align-items:center}
+    .brand{gap:9px; font-size:1rem; line-height:1.3; min-width:0; flex:1 1 auto}
+    .brand img{width:38px; height:38px; flex:0 0 38px}
+    .brand small{font-size:.7rem}
+    .theme-btn{padding:6px 12px; font-size:.85rem; min-height:36px; flex:0 0 auto}
+    nav.links{
+      order:3; flex:1 1 100%; width:100%;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:2px 0 0;
+    }
+    nav.links a{
+      justify-content:center; text-align:center; white-space:nowrap;
+      font-size:.82rem; font-weight:700; padding:7px 2px; min-height:38px;
+      background:var(--surface-2); border:1px solid var(--line); border-radius:999px;
+    }
+
+    /* Hero stacks cleanly, full-width buttons, no crowding */
+    .hero .wrap{grid-template-columns:1fr; gap:28px; padding:34px 16px 52px}
+    .hero h1{font-size:1.85rem; line-height:1.4}
+    .hero .role{font-size:1rem; line-height:1.6}
+    .hero p.lead{font-size:.98rem; margin-bottom:20px}
+    .cta-row{flex-direction:column; gap:10px}
+    .cta-row .btn{width:100%; justify-content:center; text-align:center; padding:12px 16px; min-height:50px}
+    .stats{grid-template-columns:repeat(2,1fr); gap:10px; margin-top:26px}
+    .stat{padding:12px 13px; border-radius:14px}
+    .stat b{font-size:1.25rem}
+    .stat span{font-size:.8rem; line-height:1.5; display:block}
+    .hero-photo .frame{border-width:4px; border-radius:22px}
+    .hero-photo .frame img.main{height:280px}
+    .id-card{bottom:-16px; inset-inline-start:10px; inset-inline-end:10px; max-width:none; padding:10px 12px; gap:10px}
+    .id-card img{width:52px; height:52px; flex:0 0 52px}
+    .id-card b{font-size:.98rem}
+    .id-card span{font-size:.78rem}
+
+    /* Sections breathe less on a small screen */
+    section{padding:42px 0 4px}
+    .sec-head{margin-bottom:20px}
+    .sec-head h2{font-size:1.45rem; line-height:1.5}
+    .sec-head p{font-size:.95rem}
+    .free-banner{padding:36px 16px 40px}
+    .free-banner h2{font-size:1.8rem; line-height:1.45}
+    .free-banner p{font-size:.98rem}
+    .free-banner .free-points{gap:8px}
+    .free-banner .free-points span{font-size:.85rem; padding:7px 13px}
+
+    .about-img{min-height:0}
+    .about-img img{height:210px}
+    .about-card{padding:20px}
+    .material-feature{padding:20px; gap:20px}
+    .material-feature h3{font-size:1.22rem}
+    .material-cta .btn{width:100%}
+    .tools-band{margin-top:40px; padding-bottom:44px}
+    .tools-band section{padding-top:40px!important}
+    .tool{padding:20px}
+    .tool h3{font-size:1.08rem}
+    .result{padding:14px 15px}
+    .result b{font-size:1.25rem}
+    .post-card img{height:165px}
+    .post-card .body{padding:16px 17px 19px}
+    .gallery{gap:10px}
+    .gallery img{height:148px}
+    .gallery figcaption{font-size:.8rem; padding:22px 10px 9px; line-height:1.5}
+    .jobs-band{margin-top:40px; padding:24px 18px; border-radius:20px; gap:20px}
+    .jobs-band img{height:175px}
+    .ask-side,.ask-form{padding:20px}
+    .ask-form .btn{width:100%}
+    footer{margin-top:52px; padding:36px 0 96px}
+    footer .cols{gap:20px}
+    .copy{flex-direction:column; gap:4px}
+    .wa-float{width:54px; height:54px; inset-inline-start:14px}
+    .wa-float svg{width:28px; height:28px}
+    input,select,textarea{font-size:16px!important}
+  }
+  @media (max-width:380px){
+    nav.links a{font-size:.76rem}
+    .hero h1{font-size:1.65rem}
+    .stats{grid-template-columns:1fr 1fr; gap:8px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery img{height:128px}
+  }
 </style>
 </head>
 <body>
