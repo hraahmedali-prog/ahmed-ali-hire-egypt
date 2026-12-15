@@ -1,0 +1,24 @@
+name: Rename site file
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename HTML to index.html
+        run: |
+          if [ -f ahmed-ali-hr-hub.html ]; then
+            git mv ahmed-ali-hr-hub.html index.html
+          fi
+          printf '# ahmed-ali-hire-egypt\n\nAhmed Ali | Hire Egypt\n' > README.md
+          git rm -f .github/workflows/rename-site.yml || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename site file to index.html" || exit 0
+          git push
