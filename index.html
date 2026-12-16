@@ -25,7 +25,8 @@
     --card-shadow:0 18px 40px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scroll-padding-top:112px}
+  [id]{scroll-margin-top:112px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -63,10 +64,10 @@
     background:linear-gradient(160deg, var(--teal-deep), var(--teal) 55%, var(--teal-2));
     color:#fff; overflow:hidden; position:relative;
   }
-  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; padding:64px 20px 72px; align-items:center; position:relative; z-index:1}
-  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.35; margin:0 0 6px; font-weight:700}
+  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; padding:72px 20px 88px; align-items:center; position:relative; z-index:1}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.5; padding-top:.12em; margin:0 0 10px; font-weight:700; position:relative; z-index:2}
   .hero h1 .hl{color:var(--orange-soft)}
-  .hero .role{font-size:clamp(1.05rem,2.4vw,1.35rem); font-weight:600; color:#bfe0ea; margin:0 0 16px}
+  .hero .role{font-size:clamp(1.05rem,2.4vw,1.35rem); line-height:1.7; font-weight:600; color:#bfe0ea; margin:0 0 16px; position:relative; z-index:2}
   .hero p.lead{color:#d7e9ee; max-width:34rem; margin:0 0 28px; font-size:1.05rem}
   .cta-row{display:flex; gap:12px; flex-wrap:wrap}
   .btn{
@@ -87,7 +88,7 @@
   }
   .hero-photo .frame img.main{width:100%; height:430px; object-fit:cover; object-position:center 18%}
   .id-card{
-    position:absolute; bottom:-22px; inset-inline-start:18px;
+    position:absolute; bottom:18px; inset-inline-start:18px; z-index:3;
     background:#fff; color:#10222b; border-radius:18px; padding:12px 16px;
     display:flex; align-items:center; gap:13px; box-shadow:0 18px 36px rgba(0,0,0,.28); max-width:92%;
   }
@@ -136,11 +137,12 @@
   /* ===== Free banner ===== */
   .free-banner{
     background:var(--orange); color:#fff; text-align:center;
-    padding:54px 20px 58px; border-bottom:6px solid var(--teal-deep);
+    padding:72px 20px 64px; border-bottom:6px solid var(--teal-deep);
+    position:relative; z-index:2; isolation:isolate; clear:both;
   }
   .free-banner h2{
-    font-size:clamp(2.2rem,6.5vw,4.2rem); line-height:1.35; margin:0 auto 14px;
-    font-weight:700; max-width:60rem;
+    font-size:clamp(2.2rem,6.5vw,4.2rem); line-height:1.55; padding-top:.18em; margin:0 auto 16px;
+    font-weight:700; max-width:60rem; position:relative; z-index:2;
   }
   .free-banner p{margin:0 auto; max-width:46rem; font-size:clamp(1.02rem,2.4vw,1.25rem); font-weight:600; color:#fff3e6}
   .free-banner .free-points{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:24px}
@@ -303,7 +305,7 @@
     }
 
     /* Hero stacks cleanly, full-width buttons, no crowding */
-    .hero .wrap{grid-template-columns:1fr; gap:28px; padding:34px 16px 52px}
+    .hero .wrap{grid-template-columns:1fr; gap:28px; padding:42px 16px 64px}
     .hero h1{font-size:1.85rem; line-height:1.4}
     .hero .role{font-size:1rem; line-height:1.6}
     .hero p.lead{font-size:.98rem; margin-bottom:20px}
@@ -315,7 +317,7 @@
     .stat span{font-size:.8rem; line-height:1.5; display:block}
     .hero-photo .frame{border-width:4px; border-radius:22px}
     .hero-photo .frame img.main{height:280px}
-    .id-card{bottom:-16px; inset-inline-start:10px; inset-inline-end:10px; max-width:none; padding:10px 12px; gap:10px}
+    .id-card{bottom:12px; inset-inline-start:10px; inset-inline-end:10px; max-width:none; padding:10px 12px; gap:10px}
     .id-card img{width:52px; height:52px; flex:0 0 52px}
     .id-card b{font-size:.98rem}
     .id-card span{font-size:.78rem}
@@ -325,8 +327,8 @@
     .sec-head{margin-bottom:20px}
     .sec-head h2{font-size:1.45rem; line-height:1.5}
     .sec-head p{font-size:.95rem}
-    .free-banner{padding:36px 16px 40px}
-    .free-banner h2{font-size:1.8rem; line-height:1.45}
+    .free-banner{padding:52px 16px 44px}
+    .free-banner h2{font-size:1.8rem; line-height:1.6; padding-top:.18em}
     .free-banner p{font-size:.98rem}
     .free-banner .free-points{gap:8px}
     .free-banner .free-points span{font-size:.85rem; padding:7px 13px}
