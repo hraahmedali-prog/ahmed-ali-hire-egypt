@@ -372,6 +372,25 @@
     .gallery{grid-template-columns:1fr 1fr}
     .gallery img{height:128px}
   }
+
+  /* Apply CTA + jobs categories + mobile bottom bar */
+  .apply-nav{background:var(--orange,#f97316)!important;color:#fff!important;font-weight:800;border-radius:999px;padding:8px 14px!important}
+  .apply-nav:hover{filter:brightness(.95)}
+  .job-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .job-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+  .job-cat b{display:block;margin-bottom:6px}.job-cat span{font-size:.9rem;opacity:.85;line-height:1.6;display:block}
+  .job-cat:hover{border-color:var(--teal,#14b8a6);transform:translateY(-2px)}
+  .mobile-apply{display:none}
+  @media(max-width:900px){.job-cats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){
+    .job-cats{grid-template-columns:1fr 1fr;gap:10px}.job-cat{padding:13px}
+    nav.links{grid-template-columns:repeat(4,1fr)}
+    nav.links a:nth-child(5),nav.links a:nth-child(6){display:none}
+    .mobile-apply{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;inset-inline:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+    .mobile-apply a{text-align:center;text-decoration:none;font-weight:800;padding:10px 6px;border-radius:12px;background:var(--surface-2);color:inherit;font-size:.9rem}
+    .mobile-apply a.main{background:#f97316;color:#fff}
+    body{padding-bottom:72px}.wa-float{bottom:86px}
+  }
 </style>
 </head>
 <body>
@@ -390,6 +409,7 @@
       <a href="#videos">الفيديوهات</a>
       <a href="#gallery">المعرض</a>
       <a href="#jobs">الوظائف</a>
+      <a class="apply-nav" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener">قدم على وظيفة</a>
       <a href="#ask">اسأل أحمد</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري">الوضع الليلي</button>
@@ -404,7 +424,8 @@
       <p class="role">أحمد علي · Talent Acquisition — توظيف وشئون عاملين وتطوير تنظيمي</p>
       <p class="lead">مكان واحد يجمع شغل التوظيف الحقيقي من أرض الواقع: وظائف، أدوات عملية تحسب وتجهّز، مقالات وماتريال HR وفيديوهات — وكلها مجانًا. هنا الخبرة بتتكلم بلغة السوق، من غير تعقيد ولا كلام نظري.</p>
       <div class="cta-row">
-        <a class="btn btn-orange" href="#jobs">شوف الوظائف المتاحة</a>
+        <a class="btn btn-orange" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener">قدم على وظيفة دلوقتي</a>
+        <a class="btn btn-ghost" href="#jobs">شوف تصنيفات الوظائف</a>
         <a class="btn btn-ghost" href="#tools">جرّب أدوات HR</a>
         <a class="btn btn-ghost" href="https://wa.me/201039002016?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%A7%D8%AD%D9%85%D8%AF%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener">كلّمني واتساب</a>
       </div>
@@ -1010,8 +1031,17 @@
   <div class="wrap">
     <div class="jobs-band">
       <div>
-        <h2>بتدوّر على شغل؟ قدّم من مكان واحد</h2>
+        <h2>الوظائف والتقديم — اختار تصنيفك وقدّم</h2>
         <p>فورم التقديم الرسمي بيجمع بياناتك مرة واحدة (الاسم، السن، المحافظة، المؤهل، الخبرة السابقة) وكل تقديم بيتخزّن تلقائيًا في شيت متابعة المرشحين وبيوصل مباشرة لفريق التوظيف. اختار الوظيفة المناسبة واملأ بياناتك صح — دي أول خطوة في الفرز.</p>
+        <div class="job-cats">
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>وظائف فروع ومطاعم</b><span>كاشير · مبيعات · شيف أجبان · مساعد شيف · عضو فريق</span></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>محاسبة ومالية</b><span>محاسب فرع · رئيس حسابات · محاسب عام</span></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>كول سنتر وخدمة عملاء</b><span>خدمة عملاء · تيلي سيلز · دعم فني</span></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>موارد بشرية HR</b><span>توظيف · شئون عاملين · تدريب وتطوير</span></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>إدارة ومشرفين</b><span>مدير فرع · مساعد مدير · مشرف وردية</span></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><b>كل الوظائف (80 وظيفة)</b><span>اختار من الفورم الوظيفة المناسبة لمحافظتك وخبرتك</span></a>
+        </div>
+        
         <div class="cta-row">
           <a class="btn btn-orange" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener">افتح فورم التقديم على الوظائف</a>
           <a class="btn btn-ghost" href="https://egyptcareernow.blogspot.com/" target="_blank" rel="noopener">اقرأ المقالات</a>
@@ -1188,5 +1218,6 @@
   });
 })();
 </script>
+<nav class="mobile-apply" aria-label="تنقل سريع"><a href="#material">الماتريال</a><a class="main" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener">قدم على وظيفة</a><a href="https://egyptcareernow.blogspot.com/" target="_blank" rel="noopener">المقالات</a></nav>
 </body>
 </html>
