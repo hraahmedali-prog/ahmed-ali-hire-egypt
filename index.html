@@ -13,7 +13,7 @@
 <title>Ahmed Ali Hire Egypt | أحمد علي — توظيف وموارد بشرية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --teal:#0b3b4a; --teal-2:#0e5566; --teal-deep:#072a36;
@@ -399,6 +399,88 @@
     .mobile-apply a.main{background:#f97316;color:#fff}
     body{padding-bottom:72px}.wa-float{bottom:86px}
   }
+
+  /* ===== Smoothness pass 2026-12-18 (scroll / font / tabs, LMS-style) ===== */
+  :root{--header-offset:96px; --ease:cubic-bezier(.22,.61,.36,1)}
+  html{scroll-padding-top:var(--header-offset); -webkit-text-size-adjust:100%}
+  [id]{scroll-margin-top:var(--header-offset)}
+  body{
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility; font-kerning:normal;
+  }
+  h1,h2,h3,h4,.brand,nav.links a,.btn,.theme-btn,.stat b,.result b,.job-cat b,.mobile-apply a{
+    font-family:"Cairo","IBM Plex Sans Arabic",system-ui,sans-serif; letter-spacing:0;
+  }
+  .sec-head h2,.hero h1{font-weight:800}
+  .stat b,.result b{font-variant-numeric:tabular-nums}
+  ::selection{background:var(--orange); color:#fff}
+  :focus-visible{outline:3px solid color-mix(in srgb, var(--orange) 65%, transparent); outline-offset:2px; border-radius:8px}
+
+  /* Scroll progress + header state */
+  .scroll-progress{position:fixed; top:0; inset-inline:0; height:3px; z-index:90; background:transparent; pointer-events:none}
+  .scroll-progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal-2),var(--orange)); border-radius:99px}
+  header.top{transition:box-shadow .3s var(--ease), background-color .3s var(--ease); backdrop-filter:blur(12px) saturate(1.4); -webkit-backdrop-filter:blur(12px) saturate(1.4)}
+  header.top.scrolled{box-shadow:0 10px 30px rgba(7,42,54,.14)}
+  .nav{transition:padding .3s var(--ease)}
+  header.top.scrolled .nav{padding-top:8px; padding-bottom:8px}
+
+  /* Tabs: smooth pills + active section state */
+  nav.links a{transition:background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease)}
+  nav.links a:hover{transform:translateY(-1px)}
+  nav.links a:active{transform:translateY(0) scale(.97)}
+  nav.links a.active{background:var(--teal); color:#fff; box-shadow:0 6px 16px rgba(7,42,54,.22)}
+  [data-theme="dark"] nav.links a.active{background:var(--orange); color:#fff}
+  nav.links a.apply-nav.active{background:var(--teal-deep)!important; box-shadow:0 6px 16px rgba(7,42,54,.3)}
+
+  /* Reveal-on-scroll (JS adds .reveal only below the fold; no-JS stays visible) */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); transition-delay:var(--reveal-delay,0ms); will-change:opacity,transform}
+  .reveal.in{opacity:1; transform:none}
+
+  /* Cards & controls: gentle lift, no layout shift */
+  .post-card,.svc,.tool,.gallery a,.chip,.btn,.theme-btn,.wa-float,.mobile-apply a{
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+  }
+  .post-card:hover,.svc:hover,.tool:hover{transform:translateY(-4px); border-color:color-mix(in srgb, var(--orange) 45%, var(--line))}
+  .post-card img,.gallery img,.job-cat img{transition:transform .6s var(--ease)}
+  .post-card:hover img,.gallery a:hover img,.job-cat:hover img{transform:scale(1.04)}
+  .post-card,.gallery figure,.job-cat{overflow:hidden}
+  .btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+  a.chip{text-decoration:none} a.chip:hover{transform:translateY(-2px); border-color:var(--orange)}
+  .wa-float:hover{transform:translateY(-3px) scale(1.04)}
+  details.q summary{transition:color .25s var(--ease)} details.q summary:hover{color:var(--orange)}
+  input,select,textarea{transition:border-color .25s var(--ease), box-shadow .25s var(--ease)}
+  input:focus,select:focus,textarea:focus{outline:none; border-color:var(--orange)!important; box-shadow:0 0 0 3px color-mix(in srgb, var(--orange) 25%, transparent)}
+
+  /* Back to top */
+  .to-top{
+    position:fixed; bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    inset-inline-end:18px; z-index:60; width:48px; height:48px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); font-size:1.15rem; cursor:pointer; box-shadow:0 12px 26px rgba(7,42,54,.22);
+    opacity:0; transform:translateY(14px); pointer-events:none; transition:opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .to-top.show{opacity:1; transform:none; pointer-events:auto}
+  .to-top:hover{transform:translateY(-3px)}
+
+  @media (max-width:640px){
+    :root{--header-offset:124px}
+    /* Tabs become one swipeable strip (all tabs reachable, snap + fade edges) */
+    nav.links{
+      display:flex; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:6px;
+      padding:2px 2px 6px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+    }
+    nav.links::-webkit-scrollbar{display:none}
+    nav.links a{flex:0 0 auto; scroll-snap-align:center; padding:7px 14px}
+    nav.links a:nth-child(5),nav.links a:nth-child(6){display:inline-flex}
+    .to-top{bottom:86px; inset-inline-end:14px; width:44px; height:44px}
+    .post-card:hover,.svc:hover,.tool:hover{transform:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    *,*::before,*::after{transition:none!important; animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -406,7 +488,7 @@
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="#home">
-      <img src="images/ahmed-ali.jpg?v=2048" alt="Ahmed Ali Hire Egypt — أحمد علي" />
+      <img decoding="async" src="images/ahmed-ali.jpg?v=2048" alt="Ahmed Ali Hire Egypt — أحمد علي" />
       <span>Ahmed Ali Hire Egypt<small>أحمد علي · Talent Acquisition</small></span>
     </a>
     <nav class="links" aria-label="أقسام الموقع">
@@ -445,9 +527,9 @@
       </div>
     </div>
     <div class="hero-photo">
-      <div class="frame"><img class="main" src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي — مسئول الموارد البشرية والتوظيف" /></div>
+      <div class="frame"><img decoding="async" fetchpriority="high" class="main" src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي — مسئول الموارد البشرية والتوظيف" /></div>
       <div class="id-card">
-        <img src="images/ahmed-ali.jpg?v=2048" alt="صورة أحمد علي" />
+        <img decoding="async" src="images/ahmed-ali.jpg?v=2048" alt="صورة أحمد علي" />
         <div><b>Ahmed Ali Hire Egypt</b><span>أحمد علي · Talent Acquisition — القاهرة، مصر</span></div>
       </div>
     </div>
@@ -476,7 +558,7 @@
       <p>شغل الـ HR عندي مش وظيفة مكتب، دي مقابلات وناس وفرص بتتفتح كل يوم.</p>
     </div>
     <div class="about-grid">
-      <div class="about-img"><img src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي HR" style="width:100%;height:100%;object-fit:contain;background:#0a4fd0"></div>
+      <div class="about-img"><img decoding="async" src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي HR" style="width:100%;height:100%;object-fit:contain;background:#0a4fd0"></div>
       <div class="about-card">
         <h3>من قلب سوق الشغل المصري</h3>
         <p><strong>أحمد علي — Talent Acquisition وHR بخبرة أكتر من 8 سنين في التدريب والموارد البشرية.</strong> اشتغلت في برندات كبيرة زي <strong>بلبن جروب وإيتوال وماكدونالدز وفودافون UK</strong>، وبنيت خبرتي من قلب التشغيل الحقيقي: توظيف واستقطاب كفاءات لوظائف تقيلة وحجم كبير، مقابلات وفرز سير ذاتية، شئون عاملين Personnel، وتطوير تنظيمي OD في بيئات عمل بتوصل لنحو 1800 موظف. أنا مش بتكلم من الكتب — بشارك اللي بشوفه كل يوم في المقابلات وسوق الشغل المصري، وهدفي أساعدك مجانًا توصل لفرصة حقيقية وتطوّر نفسك بثقة.</p>
@@ -527,7 +609,7 @@
     <p style="color:var(--muted); margin:0 0 20px">اضغط على أي ملف وهتروح لمقاله نفسه على طول: بريف صغير وصورة أول صفحة ولينك التحميل جاهز.</p>
     <div class="cards3">
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_34.html" target="_blank" rel="noopener">
-        <img src="images/material/01-payroll-management-part1.jpg" alt="تعلم إدارة الرواتب - الجزء الأول" loading="lazy" />
+        <img decoding="async" src="images/material/01-payroll-management-part1.jpg" alt="تعلم إدارة الرواتب - الجزء الأول" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 53 صفحة · مجانًا</span>
           <h3>تعلم إدارة الرواتب - الجزء الأول</h3>
@@ -536,7 +618,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/payroll_4.html" target="_blank" rel="noopener">
-        <img src="images/material/02-payroll-basics.jpg" alt="أساسيات إدارة المرتبات Payroll" loading="lazy" />
+        <img decoding="async" src="images/material/02-payroll-basics.jpg" alt="أساسيات إدارة المرتبات Payroll" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 3 صفحة · مجانًا</span>
           <h3>أساسيات إدارة المرتبات Payroll</h3>
@@ -545,7 +627,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/payroll-guide.html" target="_blank" rel="noopener">
-        <img src="images/material/03-payroll-guide.jpg" alt="دليل المرتبات Payroll Guide" loading="lazy" />
+        <img decoding="async" src="images/material/03-payroll-guide.jpg" alt="دليل المرتبات Payroll Guide" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 16 صفحة · مجانًا</span>
           <h3>دليل المرتبات Payroll Guide</h3>
@@ -554,7 +636,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/od.html" target="_blank" rel="noopener">
-        <img src="images/material/04-organizational-development.jpg" alt="مختصر التطوير التنظيمي OD للمبتدئين" loading="lazy" />
+        <img decoding="async" src="images/material/04-organizational-development.jpg" alt="مختصر التطوير التنظيمي OD للمبتدئين" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 30 صفحة · مجانًا</span>
           <h3>مختصر التطوير التنظيمي OD للمبتدئين</h3>
@@ -563,7 +645,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/personnel_2.html" target="_blank" rel="noopener">
-        <img src="images/material/05-personnel-questions.jpg" alt="أسئلة شؤون العاملين Personnel" loading="lazy" />
+        <img decoding="async" src="images/material/05-personnel-questions.jpg" alt="أسئلة شؤون العاملين Personnel" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 27 صفحة · مجانًا</span>
           <h3>أسئلة شؤون العاملين Personnel</h3>
@@ -572,7 +654,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_96.html" target="_blank" rel="noopener">
-        <img src="images/material/06-excel-functions-arabic.jpg" alt="شرح بسيط لأهم دوال الإكسيل بالعربية" loading="lazy" />
+        <img decoding="async" src="images/material/06-excel-functions-arabic.jpg" alt="شرح بسيط لأهم دوال الإكسيل بالعربية" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 3 صفحة · مجانًا</span>
           <h3>شرح بسيط لأهم دوال الإكسيل بالعربية</h3>
@@ -581,7 +663,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/manpower-planning.html" target="_blank" rel="noopener">
-        <img src="images/material/07-manpower-planning.jpg" alt="تخطيط الموارد البشرية Manpower Planning" loading="lazy" />
+        <img decoding="async" src="images/material/07-manpower-planning.jpg" alt="تخطيط الموارد البشرية Manpower Planning" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 9 صفحة · مجانًا</span>
           <h3>تخطيط الموارد البشرية Manpower Planning</h3>
@@ -590,7 +672,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_89.html" target="_blank" rel="noopener">
-        <img src="images/material/08-hiring-documents-form.jpg" alt="مسوغات التعيين - نموذج جاهز" loading="lazy" />
+        <img decoding="async" src="images/material/08-hiring-documents-form.jpg" alt="مسوغات التعيين - نموذج جاهز" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 1 صفحة · مجانًا</span>
           <h3>مسوغات التعيين - نموذج جاهز</h3>
@@ -599,7 +681,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/payroll_1.html" target="_blank" rel="noopener">
-        <img src="images/material/09-payroll-summary.jpg" alt="تلخيص الـ Payroll" loading="lazy" />
+        <img decoding="async" src="images/material/09-payroll-summary.jpg" alt="تلخيص الـ Payroll" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 9 صفحة · مجانًا</span>
           <h3>تلخيص الـ Payroll</h3>
@@ -608,7 +690,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_400.html" target="_blank" rel="noopener">
-        <img src="images/material/10-personnel-affairs-importance.jpg" alt="أهمية إدارة شؤون العاملين" loading="lazy" />
+        <img decoding="async" src="images/material/10-personnel-affairs-importance.jpg" alt="أهمية إدارة شؤون العاملين" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 60 صفحة · مجانًا</span>
           <h3>أهمية إدارة شؤون العاملين</h3>
@@ -617,7 +699,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/manpower-plan.html" target="_blank" rel="noopener">
-        <img src="images/material/11-manpower-plan-template.jpg" alt="خطة القوى العاملة Manpower Plan" loading="lazy" />
+        <img decoding="async" src="images/material/11-manpower-plan-template.jpg" alt="خطة القوى العاملة Manpower Plan" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 1 صفحة · مجانًا</span>
           <h3>خطة القوى العاملة Manpower Plan</h3>
@@ -626,7 +708,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/job-description.html" target="_blank" rel="noopener">
-        <img src="images/material/12-job-description.jpg" alt="الوصف الوظيفي Job Description" loading="lazy" />
+        <img decoding="async" src="images/material/12-job-description.jpg" alt="الوصف الوظيفي Job Description" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 6 صفحة · مجانًا</span>
           <h3>الوصف الوظيفي Job Description</h3>
@@ -635,7 +717,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/recruitment.html" target="_blank" rel="noopener">
-        <img src="images/material/13-recruitment.jpg" alt="التوظيف Recruitment ومصادر الاستقطاب" loading="lazy" />
+        <img decoding="async" src="images/material/13-recruitment.jpg" alt="التوظيف Recruitment ومصادر الاستقطاب" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 12 صفحة · مجانًا</span>
           <h3>التوظيف Recruitment ومصادر الاستقطاب</h3>
@@ -644,7 +726,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_5.html" target="_blank" rel="noopener">
-        <img src="images/material/16-labor-investigation-rules.jpg" alt="قواعد التحقيق مع العمال وإنهاء علاقة العمل" loading="lazy" />
+        <img decoding="async" src="images/material/16-labor-investigation-rules.jpg" alt="قواعد التحقيق مع العمال وإنهاء علاقة العمل" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 9 صفحة · مجانًا</span>
           <h3>قواعد التحقيق مع العمال وإنهاء علاقة العمل</h3>
@@ -653,7 +735,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/2027_5.html" target="_blank" rel="noopener">
-        <img src="images/material/17-social-insurance-2027.jpg" alt="التأمين الاجتماعي والأجر التأميني الشامل 2027" loading="lazy" />
+        <img decoding="async" src="images/material/17-social-insurance-2027.jpg" alt="التأمين الاجتماعي والأجر التأميني الشامل 2027" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 6 صفحة · مجانًا</span>
           <h3>التأمين الاجتماعي والأجر التأميني الشامل 2027</h3>
@@ -662,7 +744,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_58.html" target="_blank" rel="noopener">
-        <img src="images/material/18-personnel-affairs-material.jpg" alt="ماتريال شؤون العاملين الشاملة" loading="lazy" />
+        <img decoding="async" src="images/material/18-personnel-affairs-material.jpg" alt="ماتريال شؤون العاملين الشاملة" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 10 صفحة · مجانًا</span>
           <h3>ماتريال شؤون العاملين الشاملة</h3>
@@ -671,7 +753,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/2027_9.html" target="_blank" rel="noopener">
-        <img src="images/material/19-hr-metrics-2027.jpg" alt="مؤشرات الموارد البشرية التي يجب معرفتها في 2027" loading="lazy" />
+        <img decoding="async" src="images/material/19-hr-metrics-2027.jpg" alt="مؤشرات الموارد البشرية التي يجب معرفتها في 2027" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · 7 صفحة · مجانًا</span>
           <h3>مؤشرات الموارد البشرية التي يجب معرفتها في 2027</h3>
@@ -793,7 +875,7 @@
     </div>
     <div class="cards3">
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/8.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/01-27916996317949493.jpg" alt="الشغل 8 ساعات أكبر كذبة؟ يومك بيروح فين" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/01-27916996317949493.jpg" alt="الشغل 8 ساعات أكبر كذبة؟ يومك بيروح فين" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>الشغل 8 ساعات أكبر كذبة؟ يومك بيروح فين</h3>
@@ -802,7 +884,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_40.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/02-27916600027989122.jpg" alt="اللي عارف قيمة نفسه ما يفاوضش عليها" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/02-27916600027989122.jpg" alt="اللي عارف قيمة نفسه ما يفاوضش عليها" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>اللي عارف قيمة نفسه ما يفاوضش عليها</h3>
@@ -811,7 +893,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_59.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/03-27893671540281971.jpg" alt="المدير المفعوص: المحشور بين فوق وتحت" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/03-27893671540281971.jpg" alt="المدير المفعوص: المحشور بين فوق وتحت" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>المدير المفعوص: المحشور بين فوق وتحت</h3>
@@ -820,7 +902,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_22.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/04-27855793720736420.jpg" alt="اشتغل في صمت؟ فخ الناس الجدعة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/04-27855793720736420.jpg" alt="اشتغل في صمت؟ فخ الناس الجدعة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>اشتغل في صمت؟ فخ الناس الجدعة</h3>
@@ -829,7 +911,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_31.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/05-27855730687409390.jpg" alt="ثقافة الشغل الإيجابية مش فطار جماعي" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/05-27855730687409390.jpg" alt="ثقافة الشغل الإيجابية مش فطار جماعي" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>ثقافة الشغل الإيجابية مش فطار جماعي</h3>
@@ -838,7 +920,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_83.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/06-27855676060748186.jpg" alt="لما الشاطر يمشي رغم إنه سلّم كل حاجة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/06-27855676060748186.jpg" alt="لما الشاطر يمشي رغم إنه سلّم كل حاجة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>لما الشاطر يمشي رغم إنه سلّم كل حاجة</h3>
@@ -847,7 +929,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_18.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/07-27855643204084805.jpg" alt="فقدان الموظف الشاطر إنذار إداري" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/07-27855643204084805.jpg" alt="فقدان الموظف الشاطر إنذار إداري" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>فقدان الموظف الشاطر إنذار إداري</h3>
@@ -856,7 +938,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_72.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/08-27807145462267913.jpg" alt="التوظيف اللي بيختار شكل اجتماعي مش كفاءة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/08-27807145462267913.jpg" alt="التوظيف اللي بيختار شكل اجتماعي مش كفاءة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>التوظيف اللي بيختار شكل اجتماعي مش كفاءة</h3>
@@ -865,7 +947,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_82.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/09-27807076128941513.jpg" alt="سكوت الموظفين مش دايمًا راحة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/09-27807076128941513.jpg" alt="سكوت الموظفين مش دايمًا راحة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>سكوت الموظفين مش دايمًا راحة</h3>
@@ -874,7 +956,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_73.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/10-27774280972221029.jpg" alt="شركات بتفصل الشاطر زيادة عن اللزوم" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/10-27774280972221029.jpg" alt="شركات بتفصل الشاطر زيادة عن اللزوم" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>شركات بتفصل الشاطر زيادة عن اللزوم</h3>
@@ -883,7 +965,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_43.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/11-27729350283380765.jpg" alt="إنت مش ابن الشركة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/11-27729350283380765.jpg" alt="إنت مش ابن الشركة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>إنت مش ابن الشركة</h3>
@@ -892,7 +974,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_9.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/12-27680541648261629.jpg" alt="معارك شغل لو كسبتها هتطلع خسران" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/12-27680541648261629.jpg" alt="معارك شغل لو كسبتها هتطلع خسران" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>معارك شغل لو كسبتها هتطلع خسران</h3>
@@ -901,7 +983,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_44.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/13-27667094422939685.jpg" alt="لما القرب من المدير يبقى أهم من الشغل" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/13-27667094422939685.jpg" alt="لما القرب من المدير يبقى أهم من الشغل" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>لما القرب من المدير يبقى أهم من الشغل</h3>
@@ -910,7 +992,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_28.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/14-27666694989646295.jpg" alt="قانون العمل المصري في السريع: تأمينات وإجازات وأوفرتايم" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/14-27666694989646295.jpg" alt="قانون العمل المصري في السريع: تأمينات وإجازات وأوفرتايم" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>قانون العمل المصري في السريع: تأمينات وإجازات وأوفرتايم</h3>
@@ -919,7 +1001,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_61.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/15-27581606654821796.jpg" alt="ضد انتقاد الموظف اللي بينقل من شركة لشركة" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/15-27581606654821796.jpg" alt="ضد انتقاد الموظف اللي بينقل من شركة لشركة" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>ضد انتقاد الموظف اللي بينقل من شركة لشركة</h3>
@@ -928,7 +1010,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/hr_0.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/16-27625240480458413.jpg" alt="نجاح الـ HR مقسوم على اتنين" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/16-27625240480458413.jpg" alt="نجاح الـ HR مقسوم على اتنين" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>نجاح الـ HR مقسوم على اتنين</h3>
@@ -937,7 +1019,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_25.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/17-27541469922168803.jpg" alt="كلنا بنغلط والعيب إنك تفضل زي ما إنت" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/17-27541469922168803.jpg" alt="كلنا بنغلط والعيب إنك تفضل زي ما إنت" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>كلنا بنغلط والعيب إنك تفضل زي ما إنت</h3>
@@ -946,7 +1028,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_95.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/18-27540850415564087.jpg" alt="حاجات غريبة بتحصل في الشغل" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/18-27540850415564087.jpg" alt="حاجات غريبة بتحصل في الشغل" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>حاجات غريبة بتحصل في الشغل</h3>
@@ -955,7 +1037,7 @@
         </div>
       </a>
       <a class="post-card " href="https://egyptcareernow.blogspot.com/2026/12/_70.html" target="_blank" rel="noopener">
-        <img src="images/fb-posts/19-27506799795635816.jpg" alt="أخطر شخص في الموارد البشرية" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/19-27506799795635816.jpg" alt="أخطر شخص في الموارد البشرية" loading="lazy" />
         <div class="body">
           <span class="tag">بوستات أحمد علي</span>
           <h3>أخطر شخص في الموارد البشرية</h3>
@@ -976,7 +1058,7 @@
     </div>
     <div class="cards3">
       <a class="post-card " href="https://www.instagram.com/ahmedalihireegypt/" target="_blank" rel="noopener">
-        <img src="images/fb-posts/01-27916996317949493.jpg" alt="إنستجرام Ahmed Ali Hire Egypt" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/01-27916996317949493.jpg" alt="إنستجرام Ahmed Ali Hire Egypt" loading="lazy" />
         <div class="body">
           <span class="tag">إنستجرام</span>
           <h3>ريلز وظايف وHR على إنستجرام</h3>
@@ -985,7 +1067,7 @@
         </div>
       </a>
       <a class="post-card " href="https://www.tiktok.com/@ahmedalihireegypt" target="_blank" rel="noopener">
-        <img src="images/fb-posts/11-27729350283380765.jpg" alt="تيك توك Ahmed Ali Hire Egypt" loading="lazy" />
+        <img decoding="async" src="images/fb-posts/11-27729350283380765.jpg" alt="تيك توك Ahmed Ali Hire Egypt" loading="lazy" />
         <div class="body">
           <span class="tag">تيك توك</span>
           <h3>فيديوهات وظايف وHR على تيك توك</h3>
@@ -994,7 +1076,7 @@
         </div>
       </a>
       <a class="post-card material-card" href="https://egyptcareernow.blogspot.com/2026/12/_58.html" target="_blank" rel="noopener">
-        <img src="images/material/18-personnel-affairs-material.jpg" alt="ماتريال شئون العاملين الشاملة" loading="lazy" />
+        <img decoding="async" src="images/material/18-personnel-affairs-material.jpg" alt="ماتريال شئون العاملين الشاملة" loading="lazy" />
         <div class="body">
           <span class="tag">ماتريال PDF · مجانًا</span>
           <h3>ماتريال شئون العاملين الشاملة</h3>
@@ -1014,12 +1096,12 @@
       <p>صورتي وصور من بيئات العمل والمقابلات والاجتماعات — اضغط على أي صورة وهتقرأ المقال المرتبط بيها على طول.</p>
     </div>
     <div class="gallery">
-      <a href="#about"><img src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي — مسئول الموارد البشرية والتوظيف" style="object-position:center 35%" /><figcaption>أحمد علي · Talent Acquisition — خبرة +8 سنين تدريب وHR</figcaption></figure></a>
-      <a href="https://egyptcareernow.blogspot.com/2026/12/8.html" target="_blank" rel="noopener"><figure><img src="images/fb-posts/01-27916996317949493.jpg" alt="اجتماع تخطيط لفريق عمل حول طاولة" /><figcaption>الشغل 8 ساعات أكبر كذبة؟</figcaption></figure></a>
-      <a href="https://egyptcareernow.blogspot.com/2026/12/_40.html" target="_blank" rel="noopener"><figure><img src="images/fb-posts/02-27916600027989122.jpg" alt="مساحة مكتب مفتوحة ومضيئة" /><figcaption>اللي عارف قيمة نفسه ما يفاوضش عليها</figcaption></figure></a>
-      <a href="https://egyptcareernow.blogspot.com/2026/12/_59.html" target="_blank" rel="noopener"><figure><img src="images/fb-posts/03-27893671540281971.jpg" alt="فريق عمل حول طاولة يعمل على أجهزة لابتوب" /><figcaption>المدير المفعوص</figcaption></figure></a>
-      <a href="https://egyptcareernow.blogspot.com/2026/12/_18.html" target="_blank" rel="noopener"><figure><img src="images/fb-posts/07-27855643204084805.jpg" alt="زملاء يتعاونون على مشروع" /><figcaption>فقدان الموظف الشاطر إنذار إداري</figcaption></figure></a>
-      <a href="https://egyptcareernow.blogspot.com/2026/12/_43.html" target="_blank" rel="noopener"><figure><img src="images/fb-posts/11-27729350283380765.jpg" alt="زميلان يحتفلان بنتيجة ناجحة في المكتب" /><figcaption>إنت مش ابن الشركة</figcaption></figure></a>
+      <a href="#about"><figure class="me"><img decoding="async" src="images/ahmed-ali.jpg?v=2048" alt="أحمد علي — مسئول الموارد البشرية والتوظيف" style="object-position:center 35%" /><figcaption>أحمد علي · Talent Acquisition — خبرة +8 سنين تدريب وHR</figcaption></figure></a>
+      <a href="https://egyptcareernow.blogspot.com/2026/12/8.html" target="_blank" rel="noopener"><figure><img decoding="async" src="images/fb-posts/01-27916996317949493.jpg" alt="اجتماع تخطيط لفريق عمل حول طاولة" /><figcaption>الشغل 8 ساعات أكبر كذبة؟</figcaption></figure></a>
+      <a href="https://egyptcareernow.blogspot.com/2026/12/_40.html" target="_blank" rel="noopener"><figure><img decoding="async" src="images/fb-posts/02-27916600027989122.jpg" alt="مساحة مكتب مفتوحة ومضيئة" /><figcaption>اللي عارف قيمة نفسه ما يفاوضش عليها</figcaption></figure></a>
+      <a href="https://egyptcareernow.blogspot.com/2026/12/_59.html" target="_blank" rel="noopener"><figure><img decoding="async" src="images/fb-posts/03-27893671540281971.jpg" alt="فريق عمل حول طاولة يعمل على أجهزة لابتوب" /><figcaption>المدير المفعوص</figcaption></figure></a>
+      <a href="https://egyptcareernow.blogspot.com/2026/12/_18.html" target="_blank" rel="noopener"><figure><img decoding="async" src="images/fb-posts/07-27855643204084805.jpg" alt="زملاء يتعاونون على مشروع" /><figcaption>فقدان الموظف الشاطر إنذار إداري</figcaption></figure></a>
+      <a href="https://egyptcareernow.blogspot.com/2026/12/_43.html" target="_blank" rel="noopener"><figure><img decoding="async" src="images/fb-posts/11-27729350283380765.jpg" alt="زميلان يحتفلان بنتيجة ناجحة في المكتب" /><figcaption>إنت مش ابن الشركة</figcaption></figure></a>
     </div>
     <p class="note">صورة أحمد علي هي صورته الشخصية، وباقي الصور من مقالاته هنا.</p>
   </div>
@@ -1033,12 +1115,12 @@
         <h2>الوظائف والتقديم — اختار تصنيفك وقدّم</h2>
         <p>فورم التقديم الرسمي بيجمع بياناتك مرة واحدة (الاسم، السن، المحافظة، المؤهل، الخبرة السابقة) وكل تقديم بيتخزّن تلقائيًا في شيت متابعة المرشحين وبيوصل مباشرة لفريق التوظيف. اختار الوظيفة المناسبة واملأ بياناتك صح — دي أول خطوة في الفرز.</p>
         <div class="job-cats">
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/branches.jpg" alt="شيف وفريق مطعم أثناء الشغل" loading="lazy"><div class="jc-body"><b>وظائف فروع ومطاعم</b><span>كاشير · مبيعات · شيف أجبان · مساعد شيف · عضو فريق</span><em>قدّم دلوقتي ←</em></div></a>
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/accounting.jpg" alt="محاسب يعمل على اللابتوب" loading="lazy"><div class="jc-body"><b>محاسبة ومالية</b><span>محاسب فرع · رئيس حسابات · محاسب عام</span><em>قدّم دلوقتي ←</em></div></a>
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/callcenter.jpg" alt="فريق كول سنتر بسماعات الرأس" loading="lazy"><div class="jc-body"><b>كول سنتر وخدمة عملاء</b><span>خدمة عملاء · تيلي سيلز · دعم فني</span><em>قدّم دلوقتي ←</em></div></a>
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/hr.jpg" alt="مقابلة توظيف داخل شركة" loading="lazy"><div class="jc-body"><b>موارد بشرية HR</b><span>توظيف · شئون عاملين · تدريب وتطوير</span><em>قدّم دلوقتي ←</em></div></a>
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/managers.jpg" alt="فرع بيع بالتجزئة من الداخل" loading="lazy"><div class="jc-body"><b>إدارة ومشرفين</b><span>مدير فرع · مساعد مدير · مشرف وردية</span><em>قدّم دلوقتي ←</em></div></a>
-          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img src="images/jobs/all.jpg" alt="مصافحة بعد مقابلة عمل ناجحة" loading="lazy"><div class="jc-body"><b>كل مجالات التقديم (80 مجال تقديم)</b><span>اختار من الفورم المجال المناسب لمحافظتك وخبرتك</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/branches.jpg" alt="شيف وفريق مطعم أثناء الشغل" loading="lazy"><div class="jc-body"><b>وظائف فروع ومطاعم</b><span>كاشير · مبيعات · شيف أجبان · مساعد شيف · عضو فريق</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/accounting.jpg" alt="محاسب يعمل على اللابتوب" loading="lazy"><div class="jc-body"><b>محاسبة ومالية</b><span>محاسب فرع · رئيس حسابات · محاسب عام</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/callcenter.jpg" alt="فريق كول سنتر بسماعات الرأس" loading="lazy"><div class="jc-body"><b>كول سنتر وخدمة عملاء</b><span>خدمة عملاء · تيلي سيلز · دعم فني</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/hr.jpg" alt="مقابلة توظيف داخل شركة" loading="lazy"><div class="jc-body"><b>موارد بشرية HR</b><span>توظيف · شئون عاملين · تدريب وتطوير</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/managers.jpg" alt="فرع بيع بالتجزئة من الداخل" loading="lazy"><div class="jc-body"><b>إدارة ومشرفين</b><span>مدير فرع · مساعد مدير · مشرف وردية</span><em>قدّم دلوقتي ←</em></div></a>
+          <a class="job-cat" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener"><img decoding="async" src="images/jobs/all.jpg" alt="مصافحة بعد مقابلة عمل ناجحة" loading="lazy"><div class="jc-body"><b>كل مجالات التقديم (80 مجال تقديم)</b><span>اختار من الفورم المجال المناسب لمحافظتك وخبرتك</span><em>قدّم دلوقتي ←</em></div></a>
         </div>
         
         <div class="cta-row">
@@ -1046,7 +1128,7 @@
           <a class="btn btn-ghost" href="https://egyptcareernow.blogspot.com/" target="_blank" rel="noopener">اقرأ المقالات</a>
         </div>
       </div>
-      <figure class="jobs-hero" style="margin:0"><img src="images/jobs/hero.jpg" alt="فريق عمل يحتفل داخل شركة" loading="lazy"><figcaption>فرصتك الجاية تبدأ من هنا<small>80 مجال تقديم · مجانًا · من غير وسيط</small></figcaption></figure>
+      <figure class="jobs-hero" style="margin:0"><img decoding="async" src="images/jobs/hero.jpg" alt="فريق عمل يحتفل داخل شركة" loading="lazy"><figcaption>فرصتك الجاية تبدأ من هنا<small>80 مجال تقديم · مجانًا · من غير وسيط</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1215,6 +1297,78 @@
     var message = 'السلام عليكم استاذ احمد، انا ' + name + '\nالموضوع: ' + topic + '\nسؤالي: ' + text;
     window.open('https://wa.me/201039002016?text=' + encodeURIComponent(message), '_blank');
   });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll progress + sticky-header shadow + back-to-top (one rAF-throttled handler) */
+  var bar = document.createElement('div'); bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden','true');
+  bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
+  var fill = bar.firstChild, header = document.querySelector('header.top');
+  var topBtn = document.createElement('button');
+  topBtn.type = 'button'; topBtn.className = 'to-top'; topBtn.textContent = '↑';
+  topBtn.setAttribute('aria-label','الرجوع لأعلى الصفحة');
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+  document.body.appendChild(topBtn);
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    if (header) header.classList.toggle('scrolled', y > 8);
+    topBtn.classList.toggle('show', y > 700);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* Reveal-on-scroll: only elements starting below the fold are hidden first */
+  if (!reduce && 'IntersectionObserver' in window){
+    var sel = '.sec-head,.svc,.tool,.post-card,.job-cat,.gallery a,.about-grid > *,.material-feature,.ask-grid > *,.stat,.free-banner h2,.free-banner p';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){
+      if (el.getBoundingClientRect().top > window.innerHeight * .92){
+        var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--reveal-delay', (Math.min(sibs,5) * 70) + 'ms');
+        el.classList.add('reveal'); io.observe(el);
+      }
+    });
+  }
+
+  /* Scrollspy: highlight the tab of the section in view */
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a[href^="#"]'));
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(byId).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length){
+    var current = null;
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting || en.target.id === current) return;
+        current = en.target.id;
+        links.forEach(function(a){
+          var on = a === byId[current];
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+        });
+        var active = byId[current];
+        if (active && window.innerWidth <= 640){
+          active.scrollIntoView({block:'nearest', inline:'center', behavior: reduce ? 'auto' : 'smooth'});
+        }
+      });
+    }, {rootMargin:'-38% 0px -55% 0px', threshold:0});
+    sections.forEach(function(sec){ spy.observe(sec); });
+  }
 })();
 </script>
 <nav class="mobile-apply" aria-label="تنقل سريع"><a href="#material">الماتريال</a><a class="main" href="https://egyptcareernow.blogspot.com/p/blog-page_17.html" target="_blank" rel="noopener">قدم على وظيفة</a><a href="https://egyptcareernow.blogspot.com/" target="_blank" rel="noopener">المقالات</a></nav>
