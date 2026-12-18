@@ -397,7 +397,10 @@
     .mobile-apply{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;inset-inline:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
     .mobile-apply a{text-align:center;text-decoration:none;font-weight:800;padding:10px 6px;border-radius:12px;background:var(--surface-2);color:inherit;font-size:.9rem}
     .mobile-apply a.main{background:#f97316;color:#fff}
-    body{padding-bottom:72px}.wa-float{bottom:86px}
+    body{padding-bottom:72px}.wa-float{bottom:82px;width:48px;height:48px;inset-inline-start:12px}
+    .wa-float svg{width:25px;height:25px}
+    /* Keep hero buttons clear of the floating WhatsApp button (RTL: inline-start = right) */
+    .hero .cta-row{padding-inline-start:64px}
   }
 
   /* ===== Smoothness pass 2026-12-18 (scroll / font / tabs, LMS-style) ===== */
@@ -1345,6 +1348,21 @@
     });
   }
 
+  /* Anchor jumps: explicit handler so in-app browsers (WhatsApp etc.)
+     reliably move to the section instead of staying on the same screen */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var id = a.getAttribute('href').slice(1);
+      var el = id && document.getElementById(id);
+      if (!el) return;
+      ev.preventDefault();
+      var headerH = header ? header.offsetHeight : 0;
+      var y = el.getBoundingClientRect().top + window.scrollY - headerH - 8;
+      window.scrollTo({top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth'});
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
   /* Scrollspy: highlight the tab of the section in view */
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a[href^="#"]'));
   var byId = {};
@@ -1363,7 +1381,13 @@
         });
         var active = byId[current];
         if (active && window.innerWidth <= 640){
-          active.scrollIntoView({block:'nearest', inline:'center', behavior: reduce ? 'auto' : 'smooth'});
+          /* Scroll only the nav strip horizontally — scrollIntoView here
+             also scrolls the window back to the header, cancelling anchor jumps */
+          var nav = active.parentElement;
+          if (nav){
+            var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+            nav.scrollTo({left: target, behavior: reduce ? 'auto' : 'smooth'});
+          }
         }
       });
     }, {rootMargin:'-38% 0px -55% 0px', threshold:0});
